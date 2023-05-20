@@ -1,0 +1,29 @@
+container:
+  type: HtmlTemplate
+  properties: {tooltip: '', background: '', foreground: '', border: '', visible: true,
+    role: null, html: "<center>\n  <video id=\"preview\"></video>\n</center>\n\n<script\
+      \ src=\"https://rawgit.com/schmich/instascan-builds/master/instascan.min.js\"\
+      ></script>\n<script type=\"text/javascript\">\nlet videoElement = document.getElementById('preview');\n\
+      let scanner = new Instascan.Scanner({video: videoElement});\n\nfunction scanQrCode()\
+      \ {\n  Instascan.Camera.getCameras().then(startScan).catch(getCamErr);\n  scanner.addListener('scan',\
+      \ onScanSuccess_js);\n}\nfunction startScan(cameras) {\n  if (cameras.length\
+      \ > 0) {\n    let selectedCam = cameras[cameras.length-1];\n    scanner.start(selectedCam);\n\
+      \  } else {\n    console.log('No cameras found.');\n  }    \n}\nfunction getCamErr(e)\
+      \ {\n  console.log(e);\n}\nfunction onScanSuccess_js(content) {\n  scanner.stop();\n\
+      \  anvil.call(videoElement, 'onScanSuccess_py', content);\n}\n</script>"}
+  event_bindings: {show: form_show, hide: form_hide, refreshing_data_bindings: form_refreshing_data_bindings}
+components:
+- type: ColumnPanel
+  properties: {col_widths: '{}'}
+  name: column_panel_1
+  layout_properties: {slot: default}
+  components:
+  - type: Button
+    properties: {role: null, align: full, tooltip: '', border: '', enabled: true,
+      foreground: '', visible: true, text: Back, font_size: null, font: '', spacing_above: small,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+      underline: false, icon: ''}
+    name: button_1
+    layout_properties: {slot: default, grid_position: 'GVWADJ,IDARYD'}
+    event_bindings: {click: button_1_click}
+custom_component: false
